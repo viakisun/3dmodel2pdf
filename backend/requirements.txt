@@ -1,0 +1,10 @@
+# STEP to GLB Conversion Dependencies
+trimesh==4.5.3
+gmsh==4.13.1
+
+# pythonocc-core for CAD edge extraction
+# Install via conda: conda install -c conda-forge pythonocc-core
+# pythonocc-core==7.8.1
+
+# Additional dependencies (usually installed with above)
+numpy>=1.24.0

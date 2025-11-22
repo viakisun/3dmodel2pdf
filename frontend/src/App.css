@@ -1,0 +1,264 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background-color: #1a1a1a;
+  color: white;
+}
+
+.App {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .App {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .viewer-container {
+    height: 100vh;
+    width: 100vw;
+  }
+
+  body {
+    background: white;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.controls {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 8px;
+  color: white;
+  z-index: 100;
+  width: 250px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Technical Drawing Styles */
+.drawing-sheet {
+  width: 100%;
+  height: 100%;
+  background: white;
+  padding: 20px;
+  /* Outer margin */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawing-border {
+  flex: 1;
+  border: 2px solid #000;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.drawing-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.technical-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  background: white;
+}
+
+.technical-view {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.title-block {
+  height: 80px;
+  border-top: 2px solid #000;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.tb-row {
+  display: flex;
+  border-bottom: 1px solid #000;
+  flex: 1;
+}
+
+.tb-row:last-child {
+  border-bottom: none;
+}
+
+.tb-row.main {
+  flex: 2;
+}
+
+.tb-cell {
+  padding: 4px 8px;
+  border-right: 1px solid #000;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.tb-cell:last-child {
+  border-right: none;
+}
+
+.tb-cell.title {
+  font-weight: bold;
+  flex: 1;
+}
+
+.tb-cell.date {
+  width: 100px;
+  justify-content: center;
+}
+
+.tb-cell.model-name {
+  flex: 1;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.tb-cell.view-name {
+  width: 150px;
+  font-size: 14px;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.tb-cell.scale {
+  flex: 1;
+}
+
+.tb-cell.sheet-no {
+  width: 100px;
+  justify-content: center;
+}
+
+.drawing-grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: 100vw;
+  height: 100vh;
+  background: white;
+}
+
+.grid-item {
+  border: 1px solid #ccc;
+  position: relative;
+  overflow: hidden;
+}
+
+.single-view-container {
+  width: 100vw;
+  height: 100vh;
+  background: #eee;
+  padding: 40px;
+  /* Simulate paper margin on screen */
+  box-sizing: border-box;
+}
+
+@media print {
+  .single-view-container {
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+  }
+
+  .drawing-grid-container {
+    width: 100%;
+    height: 100vh;
+    page-break-inside: avoid;
+  }
+
+  .grid-item {
+    border: 1px solid #000;
+  }
+
+  /* Ensure background graphics are printed */
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+h1 {
+  margin: 0 0 15px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.control-section {
+  margin-bottom: 15px;
+}
+
+.control-section label {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 5px;
+}
+
+select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  outline: none;
+  font-family: inherit;
+}
+
+select:focus {
+  border-color: #3b82f6;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  flex: 1;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+button.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
